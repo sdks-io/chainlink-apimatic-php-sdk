@@ -17,40 +17,18 @@ The following parameters are configurable for the API Client:
 | httpMethodsToRetry | `array` | Http methods to retry against.<br>*Default*: `'GET', 'PUT'` |
 | loggingConfiguration | [`LoggingConfigurationBuilder`](../doc/logging-configuration-builder.md) | Represents the logging configurations for API calls |
 | proxyConfiguration | [`ProxyConfigurationBuilder`](../doc/proxy-configuration-builder.md) | Represents the proxy configurations for API calls |
-| petstoreAuthCredentials | [`PetstoreAuthCredentials`](auth/oauth-2-implicit-grant.md) | The Credentials Setter for OAuth 2 Implicit Grant |
-| apiKeyCredentials | [`ApiKeyCredentials`](auth/custom-header-signature.md) | The Credentials Setter for Custom Header Signature |
 
 The API client can be initialized as follows:
 
 ```php
-use SwaggerPetstoreOpenApi30Lib\Logging\LoggingConfigurationBuilder;
-use SwaggerPetstoreOpenApi30Lib\Logging\RequestLoggingConfigurationBuilder;
-use SwaggerPetstoreOpenApi30Lib\Logging\ResponseLoggingConfigurationBuilder;
+use CcipDirectoryAndConfigurationRestApiV1Lib\Logging\LoggingConfigurationBuilder;
+use CcipDirectoryAndConfigurationRestApiV1Lib\Logging\RequestLoggingConfigurationBuilder;
+use CcipDirectoryAndConfigurationRestApiV1Lib\Logging\ResponseLoggingConfigurationBuilder;
 use Psr\Log\LogLevel;
-use SwaggerPetstoreOpenApi30Lib\Environment;
-use SwaggerPetstoreOpenApi30Lib\Authentication\PetstoreAuthCredentialsBuilder;
-use SwaggerPetstoreOpenApi30Lib\Models\OauthScopePetstoreAuth;
-use SwaggerPetstoreOpenApi30Lib\Authentication\ApiKeyCredentialsBuilder;
-use SwaggerPetstoreOpenApi30Lib\SwaggerPetstoreOpenApi30ClientBuilder;
+use CcipDirectoryAndConfigurationRestApiV1Lib\Environment;
+use CcipDirectoryAndConfigurationRestApiV1Lib\CcipDirectoryAndConfigurationRestApiV1ClientBuilder;
 
-$client = SwaggerPetstoreOpenApi30ClientBuilder::init()
-    ->petstoreAuthCredentials(
-        PetstoreAuthCredentialsBuilder::init(
-            'OAuthClientId',
-            'OAuthRedirectUri'
-        )
-            ->oauthScopes(
-                [
-                    OauthScopePetstoreAuth::WRITEPETS,
-                    OauthScopePetstoreAuth::READPETS
-                ]
-            )
-    )
-    ->apiKeyCredentials(
-        ApiKeyCredentialsBuilder::init(
-            'api_key'
-        )
-    )
+$client = CcipDirectoryAndConfigurationRestApiV1ClientBuilder::init()
     ->environment(Environment::PRODUCTION)
     ->loggingConfiguration(
         LoggingConfigurationBuilder::init()
@@ -61,7 +39,7 @@ $client = SwaggerPetstoreOpenApi30ClientBuilder::init()
     ->build();
 ```
 
-## Swagger Petstore - OpenAPI 3.0 Client
+## CCIP directory and configuration REST API (v1) Client
 
 The gateway for the SDK. This class acts as a factory for the Apis and also holds the configuration of the SDK.
 
@@ -69,7 +47,7 @@ The gateway for the SDK. This class acts as a factory for the Apis and also hold
 
 | Name | Description |
 |  --- | --- |
-| getPetApi() | Gets PetApi |
-| getStoreApi() | Gets StoreApi |
-| getUserApi() | Gets UserApi |
+| getChainsApi() | Gets ChainsApi |
+| getTokensApi() | Gets TokensApi |
+| getLanesApi() | Gets LanesApi |
 

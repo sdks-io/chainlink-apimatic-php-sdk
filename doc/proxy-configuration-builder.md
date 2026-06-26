@@ -22,10 +22,10 @@ To configure the SDK to use a proxy server, initialize the proxy configuration d
 ```php
 <?php
 
-use SwaggerPetstoreOpenApi30Lib\SwaggerPetstoreOpenApi30ClientBuilder;
-use SwaggerPetstoreOpenApi30Lib\Proxy\ProxyConfigurationBuilder;
+use CcipDirectoryAndConfigurationRestApiV1Lib\CcipDirectoryAndConfigurationRestApiV1ClientBuilder;
+use CcipDirectoryAndConfigurationRestApiV1Lib\Proxy\ProxyConfigurationBuilder;
 // initialize the sdk client using a proxy configuration
-$client = SwaggerPetstoreOpenApi30ClientBuilder::init()
+$client = CcipDirectoryAndConfigurationRestApiV1ClientBuilder::init()
     ->proxyConfiguration(
         ProxyConfigurationBuilder::init('http://localhost')
             ->port(8080)

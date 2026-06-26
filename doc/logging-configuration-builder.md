@@ -19,25 +19,25 @@ Represents the logging configurations for API calls. Create instance using `Logg
 
 In order to provide custom logger, any implementation of the `Psr\Log\LoggerInterface` can be used so that you can override the `log` behavior and provide its instance directly in the SDK client initialization.
 
-The following example uses `Monolog\Logger` implementation of `Psr\Log\LoggerInterface` for SwaggerPetstoreOpenApi30Client initialization.
+The following example uses `Monolog\Logger` implementation of `Psr\Log\LoggerInterface` for CcipDirectoryAndConfigurationRestApiV1Client initialization.
 
 ```php
 <?php
 
-use SwaggerPetstoreOpenApi30Lib\SwaggerPetstoreOpenApi30ClientBuilder;
-use SwaggerPetstoreOpenApi30Lib\Logging\LoggingConfigurationBuilder;
-use SwaggerPetstoreOpenApi30Lib\Logging\RequestLoggingConfigurationBuilder;
-use SwaggerPetstoreOpenApi30Lib\Logging\ResponseLoggingConfigurationBuilder;
+use CcipDirectoryAndConfigurationRestApiV1Lib\CcipDirectoryAndConfigurationRestApiV1ClientBuilder;
+use CcipDirectoryAndConfigurationRestApiV1Lib\Logging\LoggingConfigurationBuilder;
+use CcipDirectoryAndConfigurationRestApiV1Lib\Logging\RequestLoggingConfigurationBuilder;
+use CcipDirectoryAndConfigurationRestApiV1Lib\Logging\ResponseLoggingConfigurationBuilder;
 use Psr\Log\LogLevel;
 use Monolog\Logger;
 use Monolog\Handler\StreamHandler;
 
 // create a log channel
-$logger = new Logger('SwaggerPetstoreOpenApi30');
+$logger = new Logger('CcipDirectoryAndConfigurationRestApiV1');
 $logger->pushHandler(new StreamHandler(__DIR__ . '/api_data.log'));
 
 // initialize the sdk client using this logger
-$client = SwaggerPetstoreOpenApi30ClientBuilder::init()
+$client = CcipDirectoryAndConfigurationRestApiV1ClientBuilder::init()
     ->loggingConfiguration(
         LoggingConfigurationBuilder::init()
             ->logger($logger)

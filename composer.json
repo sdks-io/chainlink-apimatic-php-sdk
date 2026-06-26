@@ -29,12 +29,12 @@
     },
     "autoload": {
         "psr-4": {
-            "SwaggerPetstoreOpenApi30Lib\\": "src/"
+            "CcipDirectoryAndConfigurationRestApiV1Lib\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "SwaggerPetstoreOpenApi30Lib\\Tests\\": "tests/"
+            "CcipDirectoryAndConfigurationRestApiV1Lib\\Tests\\": "tests/"
         }
     },
     "scripts": {
